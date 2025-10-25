@@ -1,0 +1,638 @@
+/* Reset básico de estilos */
+* {
+    box-sizing: border-box; /* Inclui padding e border no tamanho total do elemento */
+    margin: 0; /* Remove margin padrão */
+    padding: 0; /* Remove padding padrão */
+}
+
+/* Variáveis globais de cores e estilos */
+:root {
+    --primary-color: #2e7d32; /* Verde principal */
+    --primary-light: #4caf50; /* Verde mais claro para hover/estados */
+    --primary-dark: #1b5e20; /* Verde escuro para destaque */
+    --secondary-color: #f8bbd0; /* Rosa claro secundário */
+    --accent-color: #ffd54f; /* Amarelo para destaque */
+    --text-dark: #2e2e2e; /* Cor principal do texto */
+    --text-light: #757575; /* Cor secundária do texto */
+    --background-light: #f9f9f9; /* Cor de fundo */
+    --white: #ffffff; /* Branco puro */
+    --shadow: 0 4px 12px rgba(0, 0, 0, 0.08); /* Sombra padrão */
+    --transition: all 0.3s ease; /* Transição suave */
+}
+
+/* Estilo base do body */
+body {
+    font-family: "Poppins", sans-serif; /* Fonte principal */
+    line-height: 1.6; /* Altura de linha */
+    background-color: var(--background-light); /* Fundo da página */
+    color: var(--text-dark); /* Cor do texto principal */
+}
+
+/* Títulos */
+h1, h2, h3, h4 {
+    font-family: "Playfair Display", serif; /* Fonte serifada para títulos */
+    font-weight: 600; /* Negrito médio */
+    margin-bottom: 1rem; /* Espaçamento inferior */
+}
+
+/* Links */
+a {
+    text-decoration: none; /* Remove sublinhado */
+    color: inherit; /* Herdar cor do texto */
+}
+
+/* Botões base */
+button, .btn {
+    cursor: pointer; /* Cursor de mão */
+    border: none; /* Remove borda padrão */
+    border-radius: 4px; /* Arredonda cantos */
+    padding: 0.75rem 1.5rem; /* Espaçamento interno */
+    font-family: "Poppins", sans-serif; /* Fonte do botão */
+    font-weight: 500; /* Peso da fonte */
+    transition: var(--transition); /* Transição suave */
+}
+
+/* Botão primário */
+.btn-primary {
+    background-color: var(--primary-color); /* Fundo verde */
+    color: var(--white); /* Texto branco */
+}
+
+.btn-primary:hover {
+    background-color: var(--primary-dark); /* Verde escuro ao passar o mouse */
+}
+
+/* Botão secundário */
+.btn-secondary {
+    background-color: var(--accent-color); /* Fundo amarelo */
+    color: var(--text-dark); /* Texto escuro */
+}
+
+.btn-secondary:hover {
+    background-color: #ffc107; /* Amarelo mais intenso ao hover */
+}
+
+/* Container centralizado */
+.container {
+    max-width: 1200px; /* Largura máxima */
+    margin: 0 auto; /* Centraliza horizontalmente */
+    padding: 0 1rem; /* Padding lateral */
+}
+
+.no-product {
+    margin: 0 auto;
+    max-width: 450px;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.no-product img {
+    width: 300px;
+}
+
+/* --- HEADER E NAVEGAÇÃO --- */
+header {
+    background-color: var(--white); /* Fundo branco */
+    box-shadow: var(--shadow); /* Sombra do header */
+    position: sticky; /* Fica fixo ao rolar */
+    top: 0; /* Posição no topo */
+    z-index: 100; /* Sobreposição */
+}
+
+.header-container {
+    display: flex; /* Layout flexível */
+    justify-content: space-between; /* Espaça elementos */
+    align-items: center; /* Alinha verticalmente */
+    padding: 1rem 0; /* Padding vertical */
+}
+
+.logo {
+    display: flex; /* Flexbox interno */
+    align-items: center; /* Alinhamento vertical */
+    gap: 0.5rem; /* Espaço entre itens */
+    font-family: "Playfair Display", serif; /* Fonte da logo */
+    font-size: 1.5rem; /* Tamanho da fonte */
+    font-weight: 600; /* Negrito */
+    color: var(--primary-color); /* Cor verde */
+}
+
+.logo-icon {
+    color: var(--primary-light); /* Ícone da logo verde claro */
+}
+
+nav ul {
+    display: flex; /* Lista horizontal */
+    list-style: none; /* Remove marcadores */
+    gap: 2rem; /* Espaçamento entre itens */
+}
+
+nav a {
+    font-weight: 500; /* Peso do texto */
+    position: relative; /* Para pseudo-elementos */
+    padding: 0.5rem 0; /* Padding vertical */
+}
+
+nav a:hover {
+    color: var(--primary-color); /* Cor verde ao hover */
+}
+
+nav a::after {
+    content: ""; /* Linha decorativa */
+    position: absolute; /* Posição absoluta */
+    bottom: 0; /* Na base do link */
+    left: 0; /* Alinhado à esquerda */
+    width: 0; /* Inicialmente invisível */
+    height: 2px; /* Altura da linha */
+    background-color: var(--primary-color); /* Cor verde */
+    transition: var(--transition); /* Animação suave */
+}
+
+nav a:hover::after {
+    width: 100%; /* Linha se expande no hover */
+}
+
+.nav-icons {
+    display: flex; /* Ícones em linha */
+    gap: 1rem; /* Espaço entre ícones */
+}
+
+.icon-btn {
+    position: relative; /* Para o contador do carrinho */
+    display: flex; /* Flexbox interno */
+    align-items: center; /* Alinhamento vertical */
+    justify-content: center; /* Centraliza ícone */
+    width: 40px; /* Largura do botão */
+    height: 40px; /* Altura do botão */
+    border-radius: 50%; /* Botão circular */
+    background-color: var(--background-light); /* Fundo cinza claro */
+    transition: var(--transition); /* Animação suave */
+}
+
+.icon-btn:hover {
+    background-color: var(--primary-light); /* Fundo verde claro */
+    color: var(--white); /* Ícone branco */
+}
+
+.cart-count {
+    position: absolute; /* Posição absoluta sobre o ícone */
+    top: -8px; /* Distância do topo */
+    right: -8px; /* Distância da direita */
+    background-color: var(--accent-color); /* Fundo amarelo */
+    color: var(--text-dark); /* Texto escuro */
+    font-size: 0.75rem; /* Tamanho do texto */
+    width: 20px; /* Largura do círculo */
+    height: 20px; /* Altura do círculo */
+    border-radius: 50%; /* Formato circular */
+    display: flex; /* Flex interno */
+    align-items: center; /* Centraliza vertical */
+    justify-content: center; /* Centraliza horizontal */
+}
+
+/* --- HERO SECTION --- */
+.hero {
+    background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), 
+        url("https://images.unsplash.com/photo-1487070183337-7f1c5d440d05?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80"); /* Imagem de fundo com overlay */
+    background-size: cover; /* Cobre toda área */
+    background-position: center; /* Centraliza imagem */
+    color: var(--white); /* Texto branco */
+    padding: 5rem 0; /* Espaçamento vertical */
+    text-align: center; /* Centraliza texto */
+}
+
+.hero h1 {
+    font-size: 3rem; /* Tamanho grande */
+    margin-bottom: 1rem; /* Espaço inferior */
+}
+
+.hero p {
+    font-size: 1.2rem; /* Texto menor */
+    max-width: 600px; /* Largura máxima */
+    margin: 0 auto 2rem; /* Centralizado e espaçamento inferior */
+}
+
+/* --- PRODUTOS --- */
+.products-section {
+    padding: 4rem 0; /* Espaçamento vertical */
+}
+
+.section-header {
+    text-align: center; /* Centraliza */
+    margin-bottom: 3rem; /* Espaço inferior */
+}
+
+.section-header h2 {
+    font-size: 2.5rem; /* Tamanho do título */
+    color: var(--primary-color); /* Cor verde */
+}
+
+.section-header p {
+    color: var(--text-light); /* Texto secundário */
+    max-width: 600px; /* Limite de largura */
+    margin: 0 auto; /* Centraliza horizontalmente */
+}
+
+.product-filters {
+    display: flex; /* Flex container */
+    justify-content: center; /* Centraliza filtros */
+    gap: 1rem; /* Espaço entre botões */
+    margin-bottom: 2rem; /* Espaço inferior */
+    flex-wrap: wrap; /* Quebra linha em telas menores */
+}
+
+.filter-btn {
+    background-color: var(--white); /* Fundo branco */
+    border: 1px solid #e0e0e0; /* Borda cinza clara */
+    padding: 0.5rem 1.5rem; /* Espaçamento interno */
+    border-radius: 30px; /* Bordas arredondadas */
+    transition: var(--transition); /* Animação suave */
+}
+
+.filter-btn.active,
+.filter-btn:hover {
+    background-color: var(--primary-color); /* Fundo verde */
+    color: var(--white); /* Texto branco */
+    border-color: var(--primary-color); /* Borda verde */
+}
+
+.products-grid {
+    display: grid; /* Layout em grade */
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); /* Colunas responsivas */
+    gap: 2rem; /* Espaço entre cards */
+}
+
+.product-card {
+    background-color: var(--white); /* Fundo branco */
+    border-radius: 8px; /* Bordas arredondadas */
+    overflow: hidden; /* Esconde overflow */
+    box-shadow: var(--shadow); /* Sombra padrão */
+    transition: var(--transition); /* Animação suave */
+}
+
+.product-card:hover {
+    transform: translateY(-5px); /* Levanta card ao hover */
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1); /* Sombra maior */
+}
+
+.product-image {
+    height: 200px; /* Altura da imagem */
+    overflow: hidden; /* Esconde overflow */
+}
+
+.product-image img {
+    width: 100%; /* Preenche largura */
+    height: 100%; /* Preenche altura */
+    object-fit: cover; /* Ajusta imagem */
+    transition: var(--transition); /* Animação suave */
+}
+
+.product-card:hover .product-image img {
+    transform: scale(1.05); /* Zoom da imagem ao hover */
+}
+
+.product-info {
+    padding: 1.5rem; /* Padding interno */
+}
+
+.product-name {
+    font-size: 1.2rem; /* Tamanho do nome */
+    margin-bottom: 0.5rem; /* Espaço inferior */
+}
+
+.product-description {
+    color: var(--text-light); /* Texto cinza */
+    font-size: 0.9rem; /* Fonte menor */
+    margin-bottom: 1rem; /* Espaço inferior */
+    display: -webkit-box; /* Layout para truncar texto */
+    -webkit-line-clamp: 2; /* Limita a 2 linhas */
+    -webkit-box-orient: vertical; /* Orientação vertical */
+    overflow: hidden; /* Esconde overflow */
+}
+
+.product-price {
+    font-weight: 600; /* Negrito */
+    font-size: 1.25rem; /* Tamanho do preço */
+    color: var(--primary-color); /* Verde */
+    margin-bottom: 1rem; /* Espaço inferior */
+}
+
+.add-to-cart-btn {
+    display: flex; /* Flex container */
+    align-items: center; /* Centraliza verticalmente */
+    justify-content: center; /* Centraliza horizontalmente */
+    gap: 0.5rem; /* Espaço entre ícone e texto */
+    width: 100%; /* Largura total */
+    padding: 0.75rem; /* Padding interno */
+    background-color: var(--primary-color); /* Fundo verde */
+    color: var(--white); /* Texto branco */
+    border-radius: 4px; /* Bordas arredondadas */
+    transition: var(--transition); /* Animação suave */
+}
+
+.add-to-cart-btn:hover {
+    background-color: var(--primary-dark); /* Verde escuro ao hover */
+}
+
+/* --- FOOTER --- */
+footer {
+    background-color: var(--primary-dark); /* Fundo verde escuro */
+    color: var(--white); /* Texto branco */
+    padding: 3rem 0 1.5rem; /* Espaçamento interno vertical */
+}
+
+.footer-content {
+    display: grid; /* Layout em grade */
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); /* Colunas responsivas */
+    gap: 2rem; /* Espaço entre colunas */
+    margin-bottom: 2rem; /* Espaço inferior */
+}
+
+.footer-column h3 {
+    font-size: 1.25rem; /* Tamanho do título */
+    margin-bottom: 1.5rem; /* Espaço inferior */
+    position: relative; /* Para pseudo-elementos */
+}
+
+.footer-column h3::after {
+    content: ""; /* Linha decorativa */
+    position: absolute; /* Posição absoluta */
+    bottom: -8px; /* Distância do fundo do título */
+    left: 0; /* Alinhada à esquerda */
+    width: 40px; /* Largura da linha */
+    height: 2px; /* Altura da linha */
+    background-color: var(--accent-color); /* Cor amarelo */
+}
+
+.footer-links {
+    list-style: none; /* Remove marcadores */
+}
+
+.footer-links li {
+    margin-bottom: 0.75rem; /* Espaço entre links */
+}
+
+.footer-links a {
+    transition: var(--transition); /* Transição suave */
+}
+
+.footer-links a:hover {
+    color: var(--accent-color); /* Muda cor ao hover */
+    padding-left: 5px; /* Pequeno deslocamento */
+}
+
+.social-links {
+    display: flex; /* Ícones em linha */
+    gap: 1rem; /* Espaço entre ícones */
+    margin-top: 1rem; /* Espaço acima */
+}
+
+.social-link {
+    display: flex; /* Flex container */
+    align-items: center; /* Centraliza verticalmente */
+    justify-content: center; /* Centraliza horizontalmente */
+    width: 36px; /* Largura do botão */
+    height: 36px; /* Altura do botão */
+    border-radius: 50%; /* Botão circular */
+    background-color: rgba(255,255,255,0.1); /* Fundo semi-transparente */
+    transition: var(--transition); /* Animação suave */
+}
+
+.social-link:hover {
+    background-color: var(--accent-color); /* Fundo amarelo ao hover */
+    color: var(--text-dark); /* Ícone escuro */
+}
+
+.footer-bottom {
+    text-align: center; /* Centraliza texto */
+    padding-top: 1.5rem; /* Espaço interno superior */
+    border-top: 1px solid rgba(255,255,255,0.1); /* Linha superior */
+}
+
+/* --- PÁGINA DO CARRINHO --- */
+.cart-page {
+    padding: 3rem 0; /* Espaço vertical */
+}
+
+.cart-container {
+    display: grid; /* Layout em grade */
+    grid-template-columns: 2fr 1fr; /* Colunas: itens e resumo */
+    gap: 2rem; /* Espaço entre colunas */
+}
+
+.cart-items {
+    background-color: var(--white); /* Fundo branco */
+    border-radius: 8px; /* Bordas arredondadas */
+    padding: 1.5rem; /* Padding interno */
+    box-shadow: var(--shadow); /* Sombra */
+}
+
+.cart-item {
+    display: grid; /* Grid interno */
+    grid-template-columns: 100px 1fr auto; /* Imagem, detalhes, ações */
+    gap: 1rem; /* Espaço interno */
+    padding: 1rem 0; /* Espaço vertical */
+    border-bottom: 1px solid #eee; /* Linha de separação */
+}
+
+.cart-item:last-child {
+    border-bottom: none; /* Remove linha do último item */
+}
+
+.cart-item-image {
+    width: 100px; /* Largura da imagem */
+    height: 100px; /* Altura da imagem */
+    border-radius: 4px; /* Bordas arredondadas */
+    overflow: hidden; /* Esconde overflow */
+}
+
+.cart-item-image img {
+    width: 100%; /* Ajusta largura */
+    height: 100%; /* Ajusta altura */
+    object-fit: cover; /* Mantém proporção da imagem */
+}
+
+.cart-item-details h4 {
+    margin-bottom: 0.5rem; /* Espaço inferior */
+}
+
+.cart-item-price {
+    color: var(--primary-color); /* Cor verde */
+    font-weight: 500; /* Peso da fonte */
+}
+
+.quantity-controls {
+    display: flex; /* Layout flexível */
+    align-items: center; /* Alinha verticalmente */
+    gap: 0.5rem; /* Espaço entre botões */
+    margin-top: 0.5rem; /* Espaço superior */
+}
+
+.quantity-btn {
+    width: 30px; /* Largura do botão */
+    height: 30px; /* Altura do botão */
+    border-radius: 50%; /* Botão circular */
+    background-color: var(--background-light); /* Fundo cinza claro */
+    display: flex; /* Flex interno */
+    align-items: center; /* Centraliza vertical */
+    justify-content: center; /* Centraliza horizontal */
+}
+
+.quantity-input {
+    width: 50px; /* Largura do input */
+    text-align: center; /* Centraliza valor */
+    border: 1px solid #e0e0e0; /* Borda cinza clara */
+    border-radius: 4px; /* Bordas arredondadas */
+    padding: 0.25rem; /* Espaçamento interno */
+}
+
+.cart-summary {
+    background-color: var(--white); /* Fundo branco */
+    border-radius: 8px; /* Bordas arredondadas */
+    padding: 1.5rem; /* Padding interno */
+    box-shadow: var(--shadow); /* Sombra */
+    height: fit-content; /* Ajusta altura ao conteúdo */
+}
+
+.summary-row {
+    display: flex; /* Flex horizontal */
+    justify-content: space-between; /* Espaço entre elementos */
+    margin-bottom: 1rem; /* Espaço inferior */
+}
+
+.summary-total {
+    font-weight: 600; /* Negrito */
+    font-size: 1.2rem; /* Tamanho da fonte */
+    border-top: 1px solid #eee; /* Linha superior */
+    padding-top: 1rem; /* Espaço interno superior */
+    margin-top: 1rem; /* Espaço externo superior */
+}
+
+/* --- MODAL DE PAGAMENTO --- */
+.modal-overlay {
+    position: fixed; /* Fica sobre toda a tela */
+    top: 0; /* Alinha ao topo */
+    left: 0; /* Alinha à esquerda */
+    width: 100%; /* Largura total */
+    height: 100%; /* Altura total */
+    background-color: rgba(0, 0, 0, 0.5); /* Fundo semitransparente */
+    display: flex; /* Flex para centralizar modal */
+    align-items: center; /* Centraliza verticalmente */
+    justify-content: center; /* Centraliza horizontalmente */
+    z-index: 1000; /* Fica acima de outros elementos */
+    opacity: 0; /* Inicialmente invisível */
+    visibility: hidden; /* Inicialmente oculto */
+    transition: var(--transition); /* Animação suave */
+}
+
+.modal-overlay.active {
+    opacity: 1; /* Torna visível */
+    visibility: visible; /* Torna clicável */
+}
+
+.modal {
+    background-color: var(--white); /* Fundo branco */
+    border-radius: 8px; /* Bordas arredondadas */
+    width: 90%; /* Largura responsiva */
+    max-width: 500px; /* Largura máxima */
+    padding: 2rem; /* Espaçamento interno */
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2); /* Sombra do modal */
+    transform: translateY(-20px); /* Leve deslocamento para animação */
+    transition: var(--transition); /* Transição suave */
+}
+
+.modal-overlay.active .modal {
+    transform: translateY(0); /* Modal sobe ao abrir */
+}
+
+.modal-header {
+    display: flex; /* Flex container */
+    justify-content: space-between; /* Espaço entre título e botão */
+    align-items: center; /* Alinha verticalmente */
+    margin-bottom: 1.5rem; /* Espaço inferior */
+}
+
+.close-modal {
+    background: none; /* Sem fundo */
+    font-size: 1.5rem; /* Tamanho do ícone */
+    color: var(--text-light); /* Cor cinza */
+}
+
+.payment-options {
+    display: flex; /* Layout flexível */
+    flex-direction: column; /* Vertical */
+    gap: 1rem; /* Espaço entre opções */
+    margin-bottom: 1.5rem; /* Espaço inferior */
+}
+
+.payment-option {
+    display: flex; /* Flex container */
+    align-items: center; /* Centraliza verticalmente */
+    gap: 1rem; /* Espaço interno */
+    padding: 1rem; /* Padding interno */
+    border: 1px solid #e0e0e0; /* Borda cinza */
+    border-radius: 4px; /* Bordas arredondadas */
+    cursor: pointer; /* Cursor pointer */
+    transition: var(--transition); /* Transição suave */
+}
+
+.payment-option:hover,
+.payment-option.selected {
+    border-color: var(--primary-color); /* Borda verde ao hover/seleção */
+    background-color: rgba(46, 125, 50, 0.05); /* Fundo levemente verde */
+}
+
+.payment-icon {
+    width: 40px; /* Largura do ícone */
+    height: 40px; /* Altura do ícone */
+    background-color: var(--background-light); /* Fundo cinza claro */
+    border-radius: 4px; /* Bordas arredondadas */
+    display: flex; /* Flex container */
+    align-items: center; /* Centraliza verticalmente */
+    justify-content: center; /* Centraliza horizontalmente */
+}
+
+/* --- RESPONSIVIDADE --- */
+@media (max-width: 768px) {
+    .header-container {
+        flex-direction: column; /* Colunas empilhadas */
+        gap: 1rem; /* Espaço entre elementos */
+    }
+
+    nav ul {
+        gap: 1rem; /* Reduz espaço entre links */
+    }
+
+    .hero h1 {
+        font-size: 2rem; /* Ajusta tamanho do título */
+    }
+
+    .cart-container {
+        grid-template-columns: 1fr; /* Coluna única */
+    }
+
+    .cart-item {
+        grid-template-columns: 80px 1fr; /* Ajusta grid dos itens */
+    }
+
+    .cart-item-actions {
+        grid-column: 1 / -1; /* Ocupa toda largura */
+        display: flex; /* Layout flexível */
+        justify-content: space-between; /* Espaço entre botões */
+        margin-top: 1rem; /* Espaço superior */
+    }
+}
+
+@media (max-width: 480px) {
+    .products-grid {
+        grid-template-columns: 1fr; /* Coluna única */
+    }
+
+    .product-filters {
+        gap: 0.5rem; /* Reduz espaço entre filtros */
+    }
+
+    .filter-btn {
+        padding: 0.5rem 1rem; /* Ajusta padding */
+        font-size: 0.9rem; /* Ajusta tamanho da fonte */
+    }
+}

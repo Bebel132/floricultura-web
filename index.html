@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Floricultura da Vila - E-commerce</title>
+
+    <!-- Fontes e Ícones -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <a href="index.html" class="logo">
+                <span class="material-icons logo-icon">local_florist</span>
+                Floricultura da Vila
+            </a>
+
+            <nav>
+                <ul>
+                    <li><a href="index.html">Início</a></li>
+                    <li><a href="produtos.html">Produtos</a></li>
+                    <li><a href="sobre.html">Sobre</a></li>
+                    <li><a href="contato.html">Contato</a></li>
+                </ul>
+            </nav>
+
+            <div class="nav-icons">
+                <a href="#" class="icon-btn" id="search-btn">
+                    <span class="material-icons">search</span>
+                </a>
+                <a href="#" class="icon-btn" id="user-btn">
+                    <span class="material-icons">person</span>
+                </a>
+                <a href="carrinho.html" class="icon-btn" id="cart-btn">
+                    <span class="material-icons">shopping_cart</span>
+                    <span class="cart-count">2</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1>Flores que encantam e emocionam</h1>
+            <p>Descubra nossa seleção exclusiva de arranjos florais para todas as ocasiões especiais da sua vida.</p>
+            <a href="produtos.html" class="btn btn-primary">Ver Produtos</a>
+        </div>
+    </section>
+
+    <!-- Produtos em Destaque -->
+    <section class="products-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Nossos Produtos</h2>
+                <p>Selecione entre nossa variedade de flores frescas e arranjos exclusivos</p>
+            </div>
+
+            <div class="product-filters">
+                <button class="filter-btn active">Todos</button>
+                <button class="filter-btn">Buquês</button>
+                <button class="filter-btn">Rosas</button>
+                <button class="filter-btn">Orquídeas</button>
+                <button class="filter-btn">Presentes</button>
+            </div>
+            
+            <div class="no-product">
+                <span>Infelizmente, não temos nenhum produto dessa categoria à venda ainda</span>
+                <img src="assets/img/mulher-jovem-com-girassol.png">
+            </div>
+            <div class="products-grid">
+                
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Floricultura da Vila</h3>
+                    <p>Há mais de 15 anos levando beleza e emoção através de nossas flores. Qualidade e atendimento
+                        personalizado são nossa marca.</p>
+                    <div class="social-links">
+                        <a href="#" class="social-link">
+                            <span class="material-icons">facebook</span>
+                        </a>
+                        <a href="#" class="social-link">
+                            <span class="material-icons">instagram</span>
+                        </a>
+                        <a href="#" class="social-link">
+                            <span class="material-icons">pinterest</span>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="footer-column">
+                    <h3>Links Rápidos</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Início</a></li>
+                        <li><a href="produtos.html">Produtos</a></li>
+                        <li><a href="sobre.html">Sobre Nós</a></li>
+                        <li><a href="contato.html">Contato</a></li>
+                        <li><a href="politica.html">Política de Privacidade</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-column">
+                    <h3>Contato</h3>
+                    <ul class="footer-links">
+                        <li>
+                            <span class="material-icons"
+                                style="vertical-align: middle; margin-right: 5px;">location_on</span>
+                            Rua das Flores, 123 - Centro
+                        </li>
+                        <li>
+                            <span class="material-icons" style="vertical-align: middle; margin-right: 5px;">call</span>
+                            (11) 3456-7890
+                        </li>
+                        <li>
+                            <span class="material-icons" style="vertical-align: middle; margin-right: 5px;">email</span>
+                            contato@floriculturadavila.com
+                        </li>
+                        <li>
+                            <span class="material-icons"
+                                style="vertical-align: middle; margin-right: 5px;">schedule</span>
+                            Seg-Sex: 8h-18h | Sáb: 8h-12h
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2023 Floricultura da Vila. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal de Pagamento (exemplo) -->
+    <div class="modal-overlay" id="payment-modal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3>Forma de Pagamento</h3>
+                <button class="close-modal" id="close-payment-modal">
+                    <span class="material-icons">close</span>
+                </button>
+            </div>
+
+            <div class="payment-options">
+                <div class="payment-option selected">
+                    <div class="payment-icon">
+                        <span class="material-icons">credit_card</span>
+                    </div>
+                    <div>
+                        <h4>Cartão de Crédito</h4>
+                        <p>Parcelamento em até 10x</p>
+                    </div>
+                </div>
+
+                <div class="payment-option">
+                    <div class="payment-icon">
+                        <span class="material-icons">account_balance</span>
+                    </div>
+                    <div>
+                        <h4>Transferência Bancária</h4>
+                        <p>5% de desconto</p>
+                    </div>
+                </div>
+
+                <div class="payment-option">
+                    <div class="payment-icon">
+                        <span class="material-icons">local_atm</span>
+                    </div>
+                    <div>
+                        <h4>PIX</h4>
+                        <p>10% de desconto</p>
+                    </div>
+                </div>
+            </div>
+
+            <button class="btn btn-primary" style="width: 100%;">Confirmar Pagamento</button>
+        </div>
+    </div>
+
+    <script src="env.js"></script>
+    <script type="module">
+        import { getProducts } from "./assets/js/services/product.js";
+        
+        let products = await getProducts();
+
+        async function loadProducts(products) {
+            document.querySelector(".no-product").style.display = "none";
+            const productsGrid = document.querySelector(".products-grid");
+
+            productsGrid.innerHTML = "";
+
+            products.forEach(product => {
+                const productCard = document.createElement("div");
+                productCard.classList.add("product-card");
+
+                const productImgContainer = document.createElement("div");
+                productImgContainer.classList.add("product-image");
+
+                const productImg = document.createElement("img");
+                
+                const productInfo = document.createElement("div");
+                productInfo.classList.add("product-info");       
+
+                const productName = document.createElement("h3");
+                productName.classList.add("product-name");
+
+                const productDescription = document.createElement("p");
+                productDescription.classList.add("product-description");
+
+                const productPrice = document.createElement("div");
+                productPrice.classList.add("product-price");
+
+                const productCart = document.createElement("a");
+                productCart.classList.add("add-to-cart-btn");
+
+                const productCartButtonIcon = document.createElement("span");
+                productCartButtonIcon.classList.add("material-icons");
+
+                
+                productImg.src = `data:image/jpeg;base64,${product.imagem}`;
+                productImgContainer.appendChild(productImg);
+
+                productName.textContent = product.titulo;
+                productDescription.textContent = product.descricao;
+                productPrice.textContent = product.preco.toLocaleString('pt-BR', {
+                    style: 'currency',
+                    currency: 'BRL'
+                });
+                productCartButtonIcon.innerHTML = "add_shopping_cart"
+                productCart.appendChild(productCartButtonIcon)
+                productCart.appendChild(document.createTextNode("Adicionar ao Carrinho"))
+
+                productInfo.appendChild(productName);
+                productInfo.appendChild(productDescription);
+                productInfo.appendChild(productPrice);
+                productInfo.appendChild(productCart);
+
+                productCard.appendChild(productImgContainer)
+                productCard.appendChild(productInfo)
+
+                productsGrid.appendChild(productCard)
+                
+            })
+
+        }
+
+        loadProducts(products);
+
+        const filters = document.querySelectorAll(".filter-btn");
+        filters.forEach(e => e.onclick = () => {
+            filters.forEach(btn => btn.classList.remove("active"));
+
+            e.classList.add("active");
+
+            if(e.textContent == "Todos") {
+                loadProducts(products);
+            } else {
+                const filteredProducts = products.filter(product => product.categoria == e.textContent);
+                if(filteredProducts.length > 0) {
+                    loadProducts(filteredProducts);
+                } else {
+                    document.querySelector(".products-grid").innerHTML = "";
+                    document.querySelector(".no-product").style.display = "flex";
+                }
+            }
+        });
+
+        // Simulação de funcionalidades básicas
+        document.addEventListener('DOMContentLoaded', function () {
+            // Filtros de produtos
+            const filterBtns = document.querySelectorAll('.filter-btn');
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', function () {
+                    filterBtns.forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                });
+            });
+
+            // Modal de pagamento
+            const paymentModal = document.getElementById('payment-modal');
+            const closePaymentModal = document.getElementById('close-payment-modal');
+
+            closePaymentModal.addEventListener('click', function () {
+                paymentModal.classList.remove('active');
+            });
+
+            // Seleção de opções de pagamento
+            const paymentOptions = document.querySelectorAll('.payment-option');
+            paymentOptions.forEach(option => {
+                option.addEventListener('click', function () {
+                    paymentOptions.forEach(o => o.classList.remove('selected'));
+                    this.classList.add('selected');
+                });
+            });
+
+            // Botão de finalizar compra (exemplo)
+            const checkoutBtn = document.querySelector('.checkout-btn');
+            if (checkoutBtn) {
+                checkoutBtn.addEventListener('click', function () {
+                    paymentModal.classList.add('active');
+                });
+            }
+        });
+    </script>
+</body>
+</html>
